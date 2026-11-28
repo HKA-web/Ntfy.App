@@ -1,16 +1,36 @@
 # ntfy_app
 
-A new Flutter project.
+Aplikasi Flutter sederhana sebagai **listener (subscriber)** untuk menerima dan menguji notifikasi secara *realtime* dari server **ntfy** (publik `https://ntfy.sh` maupun *self-hosted*).
 
-## Getting Started
+## Fitur
 
-This project is a starting point for a Flutter application.
+- Konfigurasi **Server URL** (default `https://ntfy.sh`), **Topic**, dan **Bearer Token** (opsional).
+- Streaming pesan realtime melalui endpoint `GET <server>/<topic>/json` dengan tombol **Subscribe / Disconnect** dan indikator status koneksi.
+- Daftar pesan masuk (judul, isi pesan, dan waktu) serta tombol **Clear**.
+- Notifikasi sistem otomatis menggunakan `flutter_local_notifications` saat aplikasi aktif (Android, Windows, Linux, dan macOS).
 
-A few resources to get you started if this is your first Flutter project:
+## Cara Menjalankan
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```bash
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+> **Catatan Android Emulator:** Jika server ntfy berjalan di komputer lokal, gunakan `http://10.0.2.2:<port>` sebagai **Server URL**.
+
+## Cara Menguji
+
+1. Isi **Server URL**, **Topic**, dan **Bearer Token** (jika server mewajibkan autentikasi).
+2. Klik **Subscribe** hingga status berubah menjadi `Connected`.
+3. Kirim pesan uji dari terminal atau backend ke topic yang sama, misalnya:
+   ```bash
+   curl -H "Title: Tes" -d "Halo dari ntfy" https://ntfy.sh/test-ntfy
+   ```
+4. Pesan akan langsung muncul di daftar aplikasi dan memunculkan notifikasi sistem.
+
+## Pengujian & Analisis
+
+```bash
+flutter analyze
+flutter test
+```
