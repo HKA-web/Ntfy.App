@@ -6,6 +6,7 @@ Aplikasi Flutter sederhana sebagai **listener (subscriber)** untuk menerima dan 
 
 - Konfigurasi **Server URL** (default `https://ntfy.sh`), **Topic**, dan **Bearer Token** (opsional).
 - Streaming pesan realtime melalui endpoint `GET <server>/<topic>/json` dengan tombol **Subscribe / Disconnect** dan indikator status koneksi.
+- **FCM Background Wakeup (Android):** Mendukung penerimaan notifikasi via `firebase_messaging` meskipun aplikasi sedang di-minimize atau di-kill total (membutuhkan `android/app/google-services.json` yang terhubung ke project Firebase yang sama dengan server `ntfy`).
 - Daftar pesan masuk (judul, isi pesan, dan waktu) serta tombol **Clear**.
 - Notifikasi sistem otomatis menggunakan `flutter_local_notifications` saat aplikasi aktif (Android, Windows, Linux, dan macOS).
 
